@@ -1163,7 +1163,12 @@ export class DgrWorld implements World {
       phase: s.phase ?? 'unknown',
       currentActor: s.currentActor ?? null,
       mySide: this.latestHello?.mySide ?? 'player',
-      companionSide: isAdvisorWatch ? 'player_advisor' : (this.latestHello?.companionSide ?? 'femme'),
+      companionSide:
+        effMode === 'advisor_watch'
+          ? 'player_advisor'
+          : effMode === 'pet_play' || effMode === 'solver_autopilot'
+            ? 'player'
+            : 'femme',
       playerDrunk: s.player ? `${s.player.drunk}/${s.player.cap}` : null,
       playerCoins: s.player ? s.player.coins : null,
       ...(s.player && typeof s.player.handLimit === 'number'

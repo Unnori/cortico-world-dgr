@@ -6,7 +6,7 @@
  * 1. cortico 不在 dependencies 中；
  * 2. package.json 声明的入口、describe、webUiClient/Style（及 12 位 SHA-256 哈希）、icon（如有）与双语文档全部在包内且非空；
  * 3. 随包内置的 6 项进程内桥接产物（version.dll + dgr_bridge/*）均存在且非空；
- * 4. 内置 Phosphor 矢量图标同目录附带 LICENSE.txt；
+ * 4. 内置矢量图标同目录附带 LICENSE.txt；
  * 5. CHANGELOG.md 包含当前版本节且正文严格 < 2000 字符；
  * 6. 包内零泄漏（禁止 decompiled/、.uasset、scratch/、data/、docs/screenshots/、assets/screenshots/、.tgz/.log/.env/.bak）；
  * 7. 包内 TS/JS 文件的所有相对 import 目标完整打包。

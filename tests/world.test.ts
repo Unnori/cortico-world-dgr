@@ -1459,5 +1459,15 @@ describe('DgrWorld loopback bridge, anti-hallucination, and storage', () => {
     const st = JSON.parse(asOutcome(await tools.get('dgr_state')!.handler({}, {} as never)).text);
     expect(st.status).toBe('ok');
     expect(st.round).toBe(1);
+    expect(st.companionSide).toBe('player');
+
+    // Hot-switching between player-seat modes keeps companionSide accurate instead of stale hello value
+    cfg.bridgeMode = 'pet_play';
+    const stPet = JSON.parse(asOutcome(await tools.get('dgr_state')!.handler({}, {} as never)).text);
+    expect(stPet.companionSide).toBe('player');
+
+    cfg.bridgeMode = 'advisor_watch';
+    const stAdv = JSON.parse(asOutcome(await tools.get('dgr_state')!.handler({}, {} as never)).text);
+    expect(stAdv.companionSide).toBe('player_advisor');
   });
 });

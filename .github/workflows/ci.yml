@@ -38,8 +38,10 @@ jobs:
       - name: Build and test C++ native bridge
         shell: cmd
         run: |
-          bridge\Dgr.NativeBridge\build.bat test
-          bridge\Dgr.NativeBridge\build.bat
+          call bridge\Dgr.NativeBridge\build.bat test
+          if errorlevel 1 exit /b 1
+          call bridge\Dgr.NativeBridge\build.bat
+          if errorlevel 1 exit /b 1
 
       - name: Build and test C# solver and probe
         shell: pwsh

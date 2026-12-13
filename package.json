@@ -1,6 +1,6 @@
 {
   "name": "cortico-world-dgr",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "《酒鬼女神的酒诡》本地游戏桥接 World，支持 L0–L3 求解器辅助分档、玩家席参谋与托管、战绩复盘，以及实验性魂穿女主席与署名字幕。",
   "author": "云纪 & 云洄",
