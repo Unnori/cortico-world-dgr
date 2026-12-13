@@ -1,0 +1,775 @@
+/*
+ * Unnori Studio · 《酒鬼女神的酒诡》World 宿主页签轻融合样式
+ *
+ * 1. 壳层（背景、正文、边框、主强调、语义状态色）100% 追随 Cortico / Coopanion 宿主 CSS 变量。
+ * 2. Unnori 5 色低饱和色板（+ slate 中性）用于状态胶囊、分档卡片与内联轻 SVG 仪表，
+ *    通过宿主写入的 `:root[data-color-mode="dark"]` 自动联动明暗双主题。
+ * 3. 全部规则严格收口在 `.un-dgr-root` 下，零全局污染、零宿主内部 DOM 耦合。
+ */
+
+.un-dgr-root {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--ink, #1b1a1e);
+  --un-dgr-host-on-accent: var(--on-accent, #111820);
+
+  /* Unnori 5 色低饱和色板 + slate 中性（Light） */
+  --un-dgr-lavender-fill: #e6e0ff;
+  --un-dgr-lavender-text: #3b2e78;
+  --un-dgr-lavender-dot: #8e84eb;
+  --un-dgr-lavender-border: #dfd7fb;
+
+  --un-dgr-sakura-fill: #fce1ee;
+  --un-dgr-sakura-text: #6e2549;
+  --un-dgr-sakura-dot: #ea75a8;
+  --un-dgr-sakura-border: #f5cfe0;
+
+  --un-dgr-mint-fill: #d8f5e5;
+  --un-dgr-mint-text: #1c5739;
+  --un-dgr-mint-dot: #4bb87f;
+  --un-dgr-mint-border: #c4ecd5;
+
+  --un-dgr-sky-fill: #d8f1fa;
+  --un-dgr-sky-text: #1a4966;
+  --un-dgr-sky-dot: #4da8c9;
+  --un-dgr-sky-border: #c5e6f2;
+
+  --un-dgr-amber-fill: #fcecc8;
+  --un-dgr-amber-text: #63430e;
+  --un-dgr-amber-dot: #dfa434;
+  --un-dgr-amber-border: #f2dfb3;
+
+  --un-dgr-slate-fill: #e9e6f0;
+  --un-dgr-slate-text: #3d3750;
+  --un-dgr-slate-dot: #8b83a1;
+  --un-dgr-slate-border: #dcd7e6;
+}
+
+:root[data-color-mode="dark"] .un-dgr-root {
+  --un-dgr-lavender-fill: #4f46a8;
+  --un-dgr-lavender-text: #f4f1ff;
+  --un-dgr-lavender-dot: #b3bdfa;
+  --un-dgr-lavender-border: #2c2754;
+
+  --un-dgr-sakura-fill: #993e69;
+  --un-dgr-sakura-text: #fff2f8;
+  --un-dgr-sakura-dot: #f5a9cb;
+  --un-dgr-sakura-border: #422238;
+
+  --un-dgr-mint-fill: #256b48;
+  --un-dgr-mint-text: #edfff4;
+  --un-dgr-mint-dot: #8de0af;
+  --un-dgr-mint-border: #173828;
+
+  --un-dgr-sky-fill: #276885;
+  --un-dgr-sky-text: #ecfbff;
+  --un-dgr-sky-dot: #7cd8d6;
+  --un-dgr-sky-border: #1b354b;
+
+  --un-dgr-amber-fill: #87601c;
+  --un-dgr-amber-text: #fff8e8;
+  --un-dgr-amber-dot: #f5cf7a;
+  --un-dgr-amber-border: #3d2c12;
+
+  --un-dgr-slate-fill: #3d3c57;
+  --un-dgr-slate-text: #ebe8f7;
+  --un-dgr-slate-dot: #b0abc7;
+  --un-dgr-slate-border: #222136;
+}
+
+/* 等宽数字：度数、胜率、爆杯率、金币、端口、限时 */
+.un-dgr-root .un-dgr-tabular,
+.un-dgr-root .stat .v {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 标题与说明排印 */
+.un-dgr-root .un-dgr-title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink, #1b1a1e);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.un-dgr-root .un-dgr-desc {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ink-soft, #5c5c60);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.un-dgr-root .un-dgr-subhead {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft, #5c5c60);
+  margin: 2px 0 0;
+}
+
+/* 应用内矢量图标光学居中与防挤压保护 */
+.un-dgr-root .un-dgr-ico {
+  display: inline-block;
+  flex: none;
+  vertical-align: -0.15em;
+  vertical-align: calc(0.5cap - 0.5em - 0.02em);
+  pointer-events: none;
+}
+
+.un-dgr-root .un-dgr-icon-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.un-dgr-root .un-dgr-star {
+  color: var(--un-dgr-lavender-dot);
+}
+
+/* Unnori 5 色低饱和胶囊 + 宿主语义告警胶囊 */
+.un-dgr-root .un-dgr-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-box: trim-both cap alphabetic;
+  border: 1px solid var(--un-dgr-slate-border);
+  background: var(--un-dgr-slate-fill);
+  color: var(--un-dgr-slate-text);
+  white-space: nowrap;
+}
+
+.un-dgr-root .un-dgr-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  background: var(--un-dgr-slate-dot);
+}
+
+.un-dgr-root .un-dgr-pill.has-icon::before {
+  display: none;
+}
+
+.un-dgr-root .un-dgr-pill[data-tone="lavender"] {
+  border-color: var(--un-dgr-lavender-border);
+  background: var(--un-dgr-lavender-fill);
+  color: var(--un-dgr-lavender-text);
+}
+.un-dgr-root .un-dgr-pill[data-tone="lavender"]::before { background: var(--un-dgr-lavender-dot); }
+
+.un-dgr-root .un-dgr-pill[data-tone="sakura"] {
+  border-color: var(--un-dgr-sakura-border);
+  background: var(--un-dgr-sakura-fill);
+  color: var(--un-dgr-sakura-text);
+}
+.un-dgr-root .un-dgr-pill[data-tone="sakura"]::before { background: var(--un-dgr-sakura-dot); }
+
+.un-dgr-root .un-dgr-pill[data-tone="mint"] {
+  border-color: var(--un-dgr-mint-border);
+  background: var(--un-dgr-mint-fill);
+  color: var(--un-dgr-mint-text);
+}
+.un-dgr-root .un-dgr-pill[data-tone="mint"]::before { background: var(--un-dgr-mint-dot); }
+
+.un-dgr-root .un-dgr-pill[data-tone="sky"] {
+  border-color: var(--un-dgr-sky-border);
+  background: var(--un-dgr-sky-fill);
+  color: var(--un-dgr-sky-text);
+}
+.un-dgr-root .un-dgr-pill[data-tone="sky"]::before { background: var(--un-dgr-sky-dot); }
+
+.un-dgr-root .un-dgr-pill[data-tone="amber"] {
+  border-color: var(--un-dgr-amber-border);
+  background: var(--un-dgr-amber-fill);
+  color: var(--un-dgr-amber-text);
+}
+.un-dgr-root .un-dgr-pill[data-tone="amber"]::before { background: var(--un-dgr-amber-dot); }
+
+.un-dgr-root .un-dgr-pill[data-tone="danger"] {
+  border-color: color-mix(in oklab, var(--danger, #c43d4b) 42%, var(--line, #e3e4e3));
+  background: color-mix(in oklab, var(--danger, #c43d4b) 14%, var(--sheet, #fbfbfb));
+  color: var(--danger, #c43d4b);
+}
+.un-dgr-root .un-dgr-pill[data-tone="danger"]::before { background: var(--danger, #c43d4b); }
+
+/* 顶部实时状态票据卡 */
+.un-dgr-root .un-dgr-ticket,
+.un-dgr-root .un-dgr-deck {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 13px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--line, #e3e4e3);
+  background: var(--sheet, #fbfbfb);
+}
+
+.un-dgr-root .un-dgr-ticket-head,
+.un-dgr-root .un-dgr-deck-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.un-dgr-root .un-dgr-head-right {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.un-dgr-root .un-dgr-ticket-divider {
+  border: 0;
+  border-top: 1px dashed var(--line-2, #d0d2d0);
+  margin: 0;
+}
+
+/* 纯内联轻 SVG 醉酒度仪表条 */
+.un-dgr-root .un-dgr-gauge-wrap {
+  display: grid;
+  gap: 5px;
+}
+
+.un-dgr-root .un-dgr-svg-wrap {
+  width: 100%;
+  overflow: hidden;
+}
+
+.un-dgr-root .un-dgr-svg-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.un-dgr-root .un-dgr-gauge-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--ink-soft, #5c5c60);
+}
+
+/* 席位分段控制器 */
+.un-dgr-root .un-dgr-seat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.un-dgr-root .un-dgr-seat-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--line, #e3e4e3);
+  background: var(--sheet-2, #f1f2f1);
+  color: var(--ink, #1b1a1e);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.un-dgr-root .un-dgr-seat-btn:hover:not(:disabled) {
+  border-color: var(--line-2, #d0d2d0);
+  background: var(--sheet, #fbfbfb);
+}
+
+.un-dgr-root .un-dgr-seat-btn:focus-visible,
+.un-dgr-root .un-dgr-tier-card:focus-visible,
+.un-dgr-root .un-dgr-switch:focus-visible {
+  outline: 2px solid var(--accent, #00a870);
+  outline-offset: 2px;
+}
+
+.un-dgr-root .un-dgr-seat-btn:disabled,
+.un-dgr-root .un-dgr-tier-card:disabled,
+.un-dgr-root .un-dgr-switch:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.un-dgr-root .un-dgr-seat-btn[aria-pressed="true"] {
+  border-color: var(--un-dgr-sky-dot);
+  background: color-mix(in oklab, var(--un-dgr-sky-fill) 42%, var(--sheet, #fbfbfb));
+}
+
+.un-dgr-root .un-dgr-seat-btn[data-seat="femme"][aria-pressed="true"] {
+  border-color: var(--un-dgr-sakura-dot);
+  background: color-mix(in oklab, var(--un-dgr-sakura-fill) 42%, var(--sheet, #fbfbfb));
+}
+
+.un-dgr-root .un-dgr-seat-top {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.un-dgr-root .un-dgr-seat-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink, #1b1a1e);
+}
+
+/* 求解器辅助 L0-L3 四档热切换卡片 */
+.un-dgr-root .un-dgr-tier-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.un-dgr-root .un-dgr-tier-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--line, #e3e4e3);
+  border-top: 2px solid var(--line-2, #d0d2d0);
+  background: var(--sheet-2, #f1f2f1);
+  color: var(--ink, #1b1a1e);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.un-dgr-root .un-dgr-tier-card:hover:not(:disabled) {
+  border-color: var(--line-2, #d0d2d0);
+  background: var(--sheet, #fbfbfb);
+}
+
+.un-dgr-root .un-dgr-tier-card[data-tier="auto_l0"][aria-checked="true"] {
+  border-color: var(--un-dgr-mint-border);
+  border-top-color: var(--un-dgr-mint-dot);
+  background: color-mix(in oklab, var(--un-dgr-mint-fill) 36%, var(--sheet, #fbfbfb));
+}
+
+.un-dgr-root .un-dgr-tier-card[data-tier="strategy_l1"][aria-checked="true"] {
+  border-color: var(--un-dgr-amber-border);
+  border-top-color: var(--un-dgr-amber-dot);
+  background: color-mix(in oklab, var(--un-dgr-amber-fill) 36%, var(--sheet, #fbfbfb));
+}
+
+.un-dgr-root .un-dgr-tier-card[data-tier="advisor_l2"][aria-checked="true"] {
+  border-color: var(--un-dgr-sky-border);
+  border-top-color: var(--un-dgr-sky-dot);
+  background: color-mix(in oklab, var(--un-dgr-sky-fill) 36%, var(--sheet, #fbfbfb));
+}
+
+.un-dgr-root .un-dgr-tier-card[data-tier="pure_model_l3"][aria-checked="true"] {
+  border-color: var(--un-dgr-lavender-border);
+  border-top-color: var(--un-dgr-lavender-dot);
+  background: color-mix(in oklab, var(--un-dgr-lavender-fill) 38%, var(--sheet, #fbfbfb));
+}
+
+.un-dgr-root .un-dgr-tier-top {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+
+.un-dgr-root .un-dgr-tier-code {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--ink-soft, #5c5c60);
+}
+
+.un-dgr-root .un-dgr-tier-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink, #1b1a1e);
+}
+
+.un-dgr-root .un-dgr-tier-hint {
+  font-size: 11.5px;
+  color: var(--ink-soft, #5c5c60);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+/* 场景化快捷操控区 */
+.un-dgr-root .un-dgr-context-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--line, #e3e4e3);
+  background: var(--sheet-2, #f1f2f1);
+}
+
+.un-dgr-root .un-dgr-autogrind-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+}
+
+.un-dgr-root .un-dgr-autogrind-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+.un-dgr-root .un-dgr-autogrind-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.un-dgr-root .un-dgr-autogrind-live {
+  font-size: 12px;
+  color: var(--ink, #1b1a1e);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.un-dgr-root .un-dgr-autogrind-ctrl {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  max-width: 100%;
+}
+
+.un-dgr-root .un-dgr-autogrind-speed {
+  min-width: 96px;
+}
+
+/* 一键速刷胶囊开关 */
+.un-dgr-root .un-dgr-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px 5px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2, #d0d2d0);
+  background: var(--sheet, #fbfbfb);
+  color: var(--ink, #1b1a1e);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.un-dgr-root .un-dgr-switch:hover:not(:disabled) {
+  border-color: var(--un-dgr-mint-dot);
+}
+
+.un-dgr-root .un-dgr-switch[aria-checked="true"] {
+  border-color: var(--un-dgr-mint-border);
+  background: var(--un-dgr-mint-fill);
+  color: var(--un-dgr-mint-text);
+}
+
+.un-dgr-root .un-dgr-switch-track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 32px;
+  height: 18px;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--un-dgr-slate-dot);
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.un-dgr-root .un-dgr-switch[aria-checked="true"] .un-dgr-switch-track {
+  background: var(--un-dgr-mint-dot);
+}
+
+.un-dgr-root .un-dgr-switch-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--sheet, #fbfbfb);
+  transform: translateX(0);
+}
+
+.un-dgr-root .un-dgr-switch[aria-checked="true"] .un-dgr-switch-thumb {
+  transform: translateX(14px);
+}
+
+.un-dgr-root .un-dgr-switch-label {
+  text-box: trim-both cap alphabetic;
+}
+
+/* 参数表单行 */
+.un-dgr-root .un-dgr-param-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.un-dgr-root .un-dgr-param-grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.un-dgr-root .un-dgr-auto-subgrid {
+  display: grid;
+  grid-template-columns: minmax(210px, 1.15fr) auto;
+  align-items: end;
+  gap: 10px 18px;
+}
+
+.un-dgr-root .un-dgr-auto-toggles {
+  min-height: 36px;
+  align-items: center;
+}
+
+.un-dgr-root .un-dgr-param-field {
+  display: grid;
+  gap: 4px;
+}
+
+.un-dgr-root .un-dgr-inline-input {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.un-dgr-root .un-dgr-inline-input input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.un-dgr-root .un-dgr-toggle-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+/* 路径栏与工具行 */
+.un-dgr-root .un-dgr-path-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.un-dgr-root .un-dgr-path-input {
+  flex: 1 1 260px;
+}
+
+/* 局内明细区块间距 */
+.un-dgr-root .un-dgr-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 渐进披露次级折叠区 */
+.un-dgr-root .un-dgr-fold {
+  padding: 10px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--line, #e3e4e3);
+  background: var(--sheet, #fbfbfb);
+}
+
+.un-dgr-root .un-dgr-fold-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink, #1b1a1e);
+  user-select: none;
+  list-style: none;
+}
+
+.un-dgr-root .un-dgr-fold-summary::-webkit-details-marker {
+  display: none;
+}
+
+.un-dgr-root .un-dgr-fold-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line-2, #d0d2d0);
+}
+
+/* 各类提示条：引导、诊断、画大饼实验警告、纯模型屏蔽、危险弹窗 */
+.un-dgr-root .un-dgr-onboard {
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--un-dgr-sky-border);
+  border-left: 3px solid var(--un-dgr-sky-dot);
+  background: var(--un-dgr-sky-fill);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--un-dgr-sky-text);
+  text-wrap: pretty;
+}
+
+.un-dgr-root .un-dgr-banner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.48;
+  text-wrap: pretty;
+}
+
+.un-dgr-root .un-dgr-banner-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.un-dgr-root .un-dgr-banner[data-tone="amber"] {
+  border: 1px solid var(--un-dgr-amber-border);
+  border-left: 3px solid var(--un-dgr-amber-dot);
+  background: var(--un-dgr-amber-fill);
+  color: var(--un-dgr-amber-text);
+}
+
+.un-dgr-root .un-dgr-banner[data-tone="sakura"] {
+  border: 1px solid var(--un-dgr-sakura-border);
+  border-left: 3px solid var(--un-dgr-sakura-dot);
+  background: var(--un-dgr-sakura-fill);
+  color: var(--un-dgr-sakura-text);
+}
+
+.un-dgr-root .un-dgr-banner[data-tone="lavender"] {
+  border: 1px solid var(--un-dgr-lavender-border);
+  border-left: 3px solid var(--un-dgr-lavender-dot);
+  background: var(--un-dgr-lavender-fill);
+  color: var(--un-dgr-lavender-text);
+}
+
+.un-dgr-root .un-dgr-banner[data-tone="mint"] {
+  border: 1px solid var(--un-dgr-mint-border);
+  border-left: 3px solid var(--un-dgr-mint-dot);
+  background: var(--un-dgr-mint-fill);
+  color: var(--un-dgr-mint-text);
+}
+
+.un-dgr-root .un-dgr-alert {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  border: 1px solid color-mix(in oklab, var(--danger, #c43d4b) 40%, var(--line, #e3e4e3));
+  border-left: 3px solid var(--danger, #c43d4b);
+  background: color-mix(in oklab, var(--danger, #c43d4b) 10%, var(--sheet, #fbfbfb));
+  color: var(--danger, #c43d4b);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.un-dgr-root .un-dgr-cap-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* 窄容器自适应 */
+@container (max-width: 680px) {
+  .un-dgr-root .un-dgr-tier-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 560px) {
+  .un-dgr-root .un-dgr-seat-grid,
+  .un-dgr-root .un-dgr-param-grid,
+  .un-dgr-root .un-dgr-param-grid.cols-2,
+  .un-dgr-root .un-dgr-auto-subgrid {
+    grid-template-columns: 1fr;
+  }
+
+  .un-dgr-root .un-dgr-auto-toggles {
+    min-height: 0;
+  }
+
+  .un-dgr-root .un-dgr-autogrind-ctrl {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@container (max-width: 400px) {
+  .un-dgr-root .un-dgr-tier-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 纯 CSS 自适应宿主 --accent 亮度（零 JS MutationObserver） */
+@supports (color: color(from red xyz x y z)) and (opacity: sign(1)) {
+  .un-dgr-root {
+    --un-dgr-host-on-accent: color(
+      from var(--accent, #00a870) xyz
+      calc(max(0, sign(0.17913 - y)) * 0.9505)
+      max(0, sign(0.17913 - y))
+      calc(max(0, sign(0.17913 - y)) * 1.089)
+    );
+  }
+}
+
+@supports (color: contrast-color(red)) {
+  .un-dgr-root {
+    --un-dgr-host-on-accent: contrast-color(var(--accent, #00a870));
+  }
+}
+
+/* 减少动效规范：按需启用，禁止通配符 0.01ms */
+@media (prefers-reduced-motion: no-preference) {
+  .un-dgr-root .un-dgr-ticket,
+  .un-dgr-root .un-dgr-deck,
+  .un-dgr-root .un-dgr-seat-btn,
+  .un-dgr-root .un-dgr-tier-card,
+  .un-dgr-root .un-dgr-fold,
+  .un-dgr-root .un-dgr-switch,
+  .un-dgr-root .un-dgr-switch-track {
+    transition: border-color 160ms ease-out, background-color 160ms ease-out;
+  }
+
+  .un-dgr-root .un-dgr-switch-thumb {
+    transition: transform 160ms ease-out;
+  }
+}

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <RootNamespace>Dgr.Solver</RootNamespace>
+    <AssemblyName>Dgr.Solver</AssemblyName>
+    <Description>Zero-Unity-dependency multi-degree shot-roulette solver and LLM decision validator for Drunken Goddess Reflux.</Description>
+  </PropertyGroup>
+</Project>

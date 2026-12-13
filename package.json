@@ -1,0 +1,94 @@
+{
+  "name": "cortico-world-dgr",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "《酒鬼女神的酒诡》本地游戏桥接 World，支持 L0–L3 求解器辅助分档、玩家席参谋与托管、战绩复盘，以及实验性魂穿女主席与署名字幕。",
+  "author": "云纪 & 云洄",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Unnori/cortico-world-dgr.git"
+  },
+  "homepage": "https://github.com/Unnori/cortico-world-dgr#readme",
+  "bugs": {
+    "url": "https://github.com/Unnori/cortico-world-dgr/issues"
+  },
+  "keywords": [
+    "cortico-world",
+    "cortico",
+    "game",
+    "drunken-goddess-reflux",
+    "pukey-goddess-shot-trick",
+    "unreal-engine",
+    "ue5"
+  ],
+  "os": [
+    "win32"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "packageManager": "pnpm@11.28.6",
+  "main": "./src/index.ts",
+  "cortico": {
+    "kind": "world",
+    "api": 6,
+    "displayName": "酒鬼女神的酒诡",
+    "icon": "assets/icon.png",
+    "tags": [
+      "game",
+      "external-setup",
+      "experimental"
+    ],
+    "describe": "describe.json",
+    "locales": {
+      "zh": {
+        "displayName": "酒鬼女神的酒诡",
+        "description": "通过本地回环连接 Steam 版 UE 5.8 游戏。玩家席已实测支持 L0 全自动速刷、L2 军师参谋与 11 结局规划，新增 L0–L3 辅助热切换，并内置实验性魂穿女主席与署名字幕。"
+      },
+      "en": {
+        "displayName": "Drunken Goddess Reflux",
+        "description": "Local UE 5.8 bridge for Steam Drunken Goddess Reflux. Verified L0 autopilot, L2 advisor, and 11-ending routing, with hot L0–L3 tiers plus experimental Femme seat."
+      }
+    },
+    "webUiClient": "dist/webui-772355e7f1c0.js",
+    "webUiStyle": "dist/webui-5b7b7ba754a7.css"
+  },
+  "files": [
+    "src",
+    "dist/webui-772355e7f1c0.js",
+    "dist/webui-5b7b7ba754a7.css",
+    "bridge/Dgr.NativeBridge/package",
+    "assets/icon.png",
+    "assets/icons/nori",
+    "PROTOCOL.md",
+    "README.md",
+    "README_en.md",
+    "CHANGELOG.md",
+    "ASSETS_LICENSE.md",
+    "LICENSE",
+    "describe.json"
+  ],
+  "scripts": {
+    "build:webui": "node scripts/build-webui.mjs",
+    "build": "pnpm run build:webui",
+    "typecheck": "tsc --noEmit",
+    "typecheck:web": "tsc -p tsconfig.web.json --noEmit",
+    "test": "vitest run",
+    "sim": "tsx scripts/sim.ts",
+    "verify": "pnpm run build:webui && pnpm run typecheck && pnpm run typecheck:web && pnpm run test",
+    "prepack": "node scripts/build-webui.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "@types/ws": "^8.5.13",
+    "cortico": "^0.2.19",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

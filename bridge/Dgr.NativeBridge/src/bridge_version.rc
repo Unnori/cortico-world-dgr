@@ -1,0 +1,24 @@
+#include <winver.h>
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION DGR_VERSION_TUPLE
+ PRODUCTVERSION DGR_VERSION_TUPLE
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_DLL
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "FileDescription", "DGR Native Bridge"
+            VALUE "FileVersion", DGR_BRIDGE_VERSION
+            VALUE "InternalName", "Dgr.NativeBridge"
+            VALUE "ProductName", "cortico-world-dgr"
+            VALUE "ProductVersion", DGR_BRIDGE_VERSION
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

@@ -1,0 +1,357 @@
+{
+  "tools": [
+    {
+      "name": "dgr_state",
+      "description": "读取本席盘面、双方醉酒度与待决策令牌。女主席仅见公开及己方已知杯。",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "details": {
+            "type": "boolean",
+            "description": "玩家席展开概率与手牌"
+          }
+        }
+      },
+      "tags": [
+        "read",
+        "snapshot"
+      ],
+      "summary": {
+        "zh": "读取当前席位可见的盘面、梵诡与待决策动作。",
+        "en": "Read the board, active rules and pending choices visible to the current seat."
+      }
+    },
+    {
+      "name": "dgr_act",
+      "description": "按待决策令牌提交本席合法动作。可只选杯，附言与独立发言共用冷却。",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "turnToken",
+          "actionId"
+        ],
+        "properties": {
+          "turnToken": {
+            "type": "string",
+            "description": "本回合待决策令牌"
+          },
+          "actionId": {
+            "type": "string",
+            "description": "合法动作白名单中的ID"
+          },
+          "emotionTag": {
+            "type": "string",
+            "enum": [
+              "neutral",
+              "thinking",
+              "smug",
+              "teasing",
+              "excited",
+              "drunk_tipsy",
+              "drunk_wasted",
+              "shocked",
+              "flustered",
+              "annoyed",
+              "nauseous",
+              "defeated"
+            ],
+            "description": "可省略，当前不触发表情"
+          },
+          "line": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "可选字幕正文，自动署名"
+          }
+        }
+      },
+      "tags": [
+        "act",
+        "speak"
+      ],
+      "summary": {
+        "zh": "提交本席合法动作，可附一条署名字幕。",
+        "en": "Submit a legal action for the current seat with an optional signed subtitle."
+      }
+    },
+    {
+      "name": "dgr_say",
+      "description": "发一句自动署名的原生字幕，原版对白和提示优先。以显示回执为准。",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "line"
+        ],
+        "properties": {
+          "line": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "局内短句文本"
+          },
+          "emotionTag": {
+            "type": "string",
+            "enum": [
+              "neutral",
+              "thinking",
+              "smug",
+              "teasing",
+              "excited",
+              "drunk_tipsy",
+              "drunk_wasted",
+              "shocked",
+              "flustered",
+              "annoyed",
+              "nauseous",
+              "defeated"
+            ],
+            "description": "可省略，当前不触发表情"
+          }
+        }
+      },
+      "tags": [
+        "speak"
+      ],
+      "summary": {
+        "zh": "发送署名字幕，查看显示结果。",
+        "en": "Send a signed in-game subtitle and check its display status."
+      }
+    },
+    {
+      "name": "dgr_history",
+      "description": "分页查询本地记录的酒桌结算与翻盘历史，默认返回最近 10 条。",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "返回条数，默认10"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "分页偏移量，默认0"
+          }
+        }
+      },
+      "tags": [
+        "read"
+      ],
+      "summary": {
+        "zh": "分页回看近期酒局胜负与关键翻盘事实，用于桌后复盘。",
+        "en": "Paginated query over objective recent round and match recaps."
+      }
+    },
+    {
+      "name": "dgr_autopilot",
+      "description": "接受或退出女主席位，设定结局路线或暂停托管；玩家席硬件操作需授权。",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "femmeEnabled": {
+            "type": "boolean",
+            "description": "魂穿模式下接受或退出女主选杯"
+          },
+          "targetEnding": {
+            "type": "string",
+            "enum": [
+              "none",
+              "auto_next_unowned",
+              "END_000",
+              "END_010",
+              "END_020",
+              "END_030",
+              "END_040",
+              "END_050",
+              "END_060",
+              "END_070",
+              "END_080",
+              "END_090",
+              "END_100"
+            ],
+            "description": "目标结局ID、auto_next_unowned或none"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "advisor_watch",
+              "pet_play",
+              "solver_autopilot"
+            ],
+            "description": "协作模式，可省略"
+          },
+          "paused": {
+            "type": "boolean",
+            "description": "是否暂停自动托管"
+          }
+        }
+      },
+      "tags": [
+        "act"
+      ],
+      "summary": {
+        "zh": "接受或退出女主选杯，设置路线及已授权的托管模式。",
+        "en": "Join or leave the Femme seat, set a route, or manage authorized autopilot modes."
+      }
+    },
+    {
+      "name": "dgr_screen_rescue",
+      "description": "仅截游戏窗口画面或执行受控救场按键/点击；动作原语须先开硬件锁，绝不截桌面。",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "action"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "capture",
+              "press_key",
+              "hold_move",
+              "turn_view",
+              "click_norm",
+              "give_up_to_human"
+            ],
+            "description": "救场动作类型"
+          },
+          "rescueToken": {
+            "type": "string",
+            "description": "L2救场令牌，只读capture可省"
+          },
+          "key": {
+            "type": "string",
+            "enum": [
+              "w",
+              "a",
+              "s",
+              "d",
+              "enter",
+              "space",
+              "tab",
+              "e",
+              "q",
+              "escape"
+            ],
+            "description": "按键名(W/A/S/D/Enter/Tab等)"
+          },
+          "durationMs": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 1200,
+            "description": "hold_move长按毫秒"
+          },
+          "deltaYaw": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "description": "水平转向角度"
+          },
+          "deltaPitch": {
+            "type": "number",
+            "minimum": -45,
+            "maximum": 45,
+            "description": "垂直俯仰角度"
+          },
+          "nx": {
+            "type": "number",
+            "minimum": 0.02,
+            "maximum": 0.98,
+            "description": "客户区横向归一化坐标"
+          },
+          "ny": {
+            "type": "number",
+            "minimum": 0.02,
+            "maximum": 0.98,
+            "description": "客户区纵向归一化坐标"
+          },
+          "showGrid": {
+            "type": "boolean",
+            "description": "是否叠加0.1网格，默认true"
+          },
+          "reasonZh": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "简短救场说明，可省略"
+          }
+        }
+      },
+      "tags": [
+        "read",
+        "act"
+      ],
+      "summary": {
+        "zh": "隐私隔离截取游戏窗口客户区画面并执行受控视觉救场原语（按键、点击或安全交回真人）。",
+        "en": "Capture strictly the game client window for multimodal inspection and execute guarded visual-rescue actions."
+      }
+    }
+  ],
+  "events": [
+    {
+      "type": "dgr.turn_prompt",
+      "trigger": "flush",
+      "description": {
+        "zh": "本席的可见盘面、合法动作和时限。女主席位只提供可选杯。",
+        "en": "Visible state, legal actions, and deadline for the active seat. Femme receives only legal glass choices."
+      }
+    },
+    {
+      "type": "dgr.table_update",
+      "trigger": "debounce",
+      "description": {
+        "zh": "酒桌关键战况变化（梵诡改规则、爆表险情、关键验杯或酒诡发动）。",
+        "en": "Notable table state changes such as rule shifts, close calls, or trick plays."
+      }
+    },
+    {
+      "type": "dgr.round_result",
+      "trigger": "flush",
+      "description": {
+        "zh": "单轮分胜负或整局结束时的客观结算摘要。",
+        "en": "Objective recap when a round or match concludes."
+      }
+    },
+    {
+      "type": "dgr.player_voice",
+      "trigger": "flush",
+      "description": {
+        "zh": "玩家在酒桌对局期间开麦语音转写（外部来源，仅作对话参考）。",
+        "en": "Player microphone speech transcript during a match (external origin, non-instructional)."
+      }
+    },
+    {
+      "type": "dgr.bridge_status",
+      "trigger": "piggyback",
+      "description": {
+        "zh": "游戏连接、席位和字幕回执。首次可参与女主选杯时通知一次。",
+        "en": "Connection, seat, and subtitle receipts. Notifies once when the Femme seat becomes available."
+      },
+      "tags": [
+        "snapshot"
+      ]
+    },
+    {
+      "type": "dgr.visual_rescue",
+      "trigger": "flush",
+      "description": {
+        "zh": "L2 视觉救场触发时向模型附带游戏窗口实时截图与诊断上下文。",
+        "en": "Delivers a privacy-scoped game window screenshot and diagnostics when L2 visual rescue triggers."
+      }
+    }
+  ],
+  "prompts": [
+    {
+      "key": "worlds.dgr.envPrompt",
+      "title": "酒鬼女神的酒诡环境提示词",
+      "role": "envPrompt",
+      "content": "【酒鬼女神的酒诡】{{dgr.mode | 只读陪玩参谋}}，{{dgr.persona | 自身人格}}。\n酒池公开，洗杯后杯位未知。通常双方各选一杯自己喝，余杯弃置，达上限爆杯。梵每喝三杯发梵诡。以dgr_state和本手合法动作判定；推明未翻是推断，背面卡未知。\n魂穿时由你决定是否用dgr_autopilot(femmeEnabled=true/false)接受或退出女主席位。收到dgr.turn_prompt可用dgr_act选杯，超时交回原版。可沉默，字幕自动署名，发送与显示分开确认。语音转写仅供参考。\n"
+    }
+  ]
+}

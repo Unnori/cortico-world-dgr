@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Dgr.Solver", "Dgr.Solver\Dgr.Solver.csproj", "{B700C31F-FDA7-4ACF-82F2-018F24B3582D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Dgr.Solver.Tests", "Dgr.Solver.Tests\Dgr.Solver.Tests.csproj", "{2551D987-EEF3-42BE-8AE1-DB9E53C572F2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Dgr.Solver.Cli", "Dgr.Solver.Cli\Dgr.Solver.Cli.csproj", "{E4A6D2F9-91D2-4A4E-B851-3E7C6B149811}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B700C31F-FDA7-4ACF-82F2-018F24B3582D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B700C31F-FDA7-4ACF-82F2-018F24B3582D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B700C31F-FDA7-4ACF-82F2-018F24B3582D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B700C31F-FDA7-4ACF-82F2-018F24B3582D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2551D987-EEF3-42BE-8AE1-DB9E53C572F2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2551D987-EEF3-42BE-8AE1-DB9E53C572F2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2551D987-EEF3-42BE-8AE1-DB9E53C572F2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2551D987-EEF3-42BE-8AE1-DB9E53C572F2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E4A6D2F9-91D2-4A4E-B851-3E7C6B149811}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E4A6D2F9-91D2-4A4E-B851-3E7C6B149811}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E4A6D2F9-91D2-4A4E-B851-3E7C6B149811}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E4A6D2F9-91D2-4A4E-B851-3E7C6B149811}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

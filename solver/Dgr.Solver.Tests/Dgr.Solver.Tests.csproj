@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+    <StartupObject>Dgr.Solver.Tests.Program</StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Dgr.Solver\Dgr.Solver.csproj" />
+    <ProjectReference Include="..\..\bridge\Dgr.Ue5Probe\Dgr.Ue5Probe.csproj" />
+  </ItemGroup>
+</Project>

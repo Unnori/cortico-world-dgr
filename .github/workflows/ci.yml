@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Setup MSVC x64 toolchain
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+
+      - uses: pnpm/action-setup@v6
+
+      - name: Build and test C++ native bridge
+        shell: cmd
+        run: |
+          bridge\Dgr.NativeBridge\build.bat test
+          bridge\Dgr.NativeBridge\build.bat
+
+      - name: Build and test C# solver and probe
+        shell: pwsh
+        run: |
+          dotnet run --project solver/Dgr.Solver.Tests/Dgr.Solver.Tests.csproj -c Release
+          dotnet build bridge/Dgr.Ue5Probe/Dgr.Ue5Probe.csproj -c Release
+          dotnet build solver/Dgr.Solver.Cli/Dgr.Solver.Cli.csproj -c Release
+
+      - name: Install Node dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck, test, and build WebUI
+        run: pnpm run verify
+
+      - name: Pack and verify archive contents
+        shell: pwsh
+        run: |
+          $outDir = Join-Path $env:RUNNER_TEMP 'npm-package'
+          New-Item -ItemType Directory -Force -Path $outDir | Out-Null
+          $packJsonPath = Join-Path $env:RUNNER_TEMP 'pack.json'
+          npm pack --ignore-scripts --json --pack-destination $outDir | Out-File -FilePath $packJsonPath -Encoding utf8
+          $archives = Get-ChildItem -Path $outDir -Filter '*.tgz'
+          if ($archives.Count -ne 1) {
+            throw "Expected exactly one packed tarball, found $($archives.Count)"
+          }
+          node scripts/check-release-package.mjs $archives[0].FullName
+
+      - name: Upload verified archive
+        uses: actions/upload-artifact@v7
+        with:
+          name: npm-package
+          path: ${{ runner.temp }}/npm-package/*.tgz
+          if-no-files-found: error
+          overwrite: true
